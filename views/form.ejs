@@ -3,18 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= title %></title>
+    <meta name="theme-color" content="#f5f2eb">
+    <title><%= title %> | little notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
 </head>
 <body>
-    <h1><%= title %></h1>
-    <form action="/new" method="POST">
-        <label for="user">User:</label>
-        <input type="text" name="user" id="user" required>
-        <br>
-        <label for="text">Message:</label>
-        <textarea name="text" id="text" required></textarea>
-        <br>
-        <button type="submit">Submit</button>
-    </form>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="wordmark" href="/" aria-label="Little Notes home"><span class="wordmark-icon" aria-hidden="true">✳</span> little notes</a>
+            <a class="back-link" href="/"><span aria-hidden="true">←</span> Back to the board</a>
+        </header>
+        <section class="form-layout">
+            <div class="form-intro">
+                <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR TURN</p>
+                <h1>Leave a little<br><span>something.</span></h1>
+                <p class="intro-copy">A thought, a hello, a tiny bit of encouragement. It doesn't have to be big to mean something.</p>
+                <div class="form-doodle" aria-hidden="true">✳<span>words<br>are magic</span></div>
+            </div>
+            <form class="note-form" action="/new" method="POST">
+                <% if (errors.length > 0) { %>
+                    <div class="form-errors" role="alert">
+                        <p>Please check your note:</p>
+                        <ul>
+                            <% errors.forEach((error) => { %>
+                                <li><%= error %></li>
+                            <% }); %>
+                        </ul>
+                    </div>
+                <% } %>
+                <label for="user">Your name <span>WHO'S SAYING IT?</span></label>
+                <input type="text" name="user" id="user" maxlength="32" value="<%= values.user %>" placeholder="e.g. Alex" autocomplete="name" required>
+
+                <label for="text">Your note <span>MAKE IT COUNT (280 CHARACTERS)</span></label>
+                <textarea name="text" id="text" maxlength="280" rows="6" placeholder="Write something kind..." required><%= values.text %></textarea>
+                <div class="form-bottom">
+                    <span class="character-count" id="character-count" aria-live="polite">0 / 280</span>
+                    <button class="button button-primary" type="submit">Pin it to the board <span aria-hidden="true">↗</span></button>
+                </div>
+            </form>
+        </section>
+        <footer class="site-footer">
+            <span>Made for the things worth saying.</span>
+            <a href="/">See what's been said <span aria-hidden="true">↗</span></a>
+        </footer>
+    </main>
 </body>
 </html>

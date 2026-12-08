@@ -3,19 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
+  <meta name="theme-color" content="#f5f2eb">
+  <title><%= title %> | little notes, out loud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
 </head>
 <body>
-  <h1><%= title %></h1>
-  <a href="/new">New Message</a>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Little Notes home"><span class="wordmark-icon" aria-hidden="true">✳</span> little notes</a>
+      <span class="topbar-note">A small corner of the internet</span>
+    </header>
 
-  <ul>
-    <% messages.forEach((message) => { %>
-      <li>
-        <strong><%= message.user %></strong>: <%= message.text %>
-        <em><%= message.added %></em>
-      </li>
-    <% }); %>
-  </ul>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE NEIGHBORHOOD BOARD</p>
+      <h1 id="page-title">Little notes,<br><span>out loud.</span></h1>
+      <p class="intro-copy">A place for passing thoughts, kind words, and little hellos. Leave a note for whoever wanders by.</p>
+      <a class="button button-primary" href="/new"><span aria-hidden="true">＋</span> Write a note</a>
+      <div class="intro-stamp" aria-hidden="true"><span>MAKE</span><strong>GOOD<br>THINGS</strong><span>HAPPEN</span><i>✳</i></div>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-heading">
+        <div>
+          <p class="eyebrow">FROM THE COMMUNITY</p>
+          <h2 id="board-title">The noticeboard <span class="message-count"><%= messages.length %></span></h2>
+        </div>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search notes</span>
+          <input type="search" id="message-search" placeholder="Find a note..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+      </div>
+
+      <% if (posted) { %>
+        <p class="success-note" role="status"><span aria-hidden="true">✓</span> Your note is on the board. Thanks for stopping by!</p>
+      <% } %>
+
+      <div class="message-grid" id="message-list">
+        <% messages.slice().reverse().forEach((message, index) => { %>
+          <article class="message-card message-card-<%= index % 4 %>" data-message-card>
+            <div class="card-topline">
+              <span class="avatar" aria-hidden="true"><%= message.user.slice(0, 1).toUpperCase() %></span>
+              <time datetime="<%= message.added.toISOString() %>"><%= message.added.toLocaleDateString('en', { month: 'short', day: 'numeric' }) %></time>
+            </div>
+            <p class="message-text" data-message-content><%= message.text %></p>
+            <div class="card-footer">
+              <span class="author-name" data-message-content><%= message.user %></span>
+              <span class="card-sparkle" aria-hidden="true">✳</span>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No notes match that search. Try another word.</p>
+      <p class="board-footer">A little kindness goes a long way <span aria-hidden="true">↗</span></p>
+    </section>
+
+    <footer class="site-footer">
+      <span>Made for the things worth saying.</span>
+      <a href="/new">Leave a note <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
 </body>
 </html>
