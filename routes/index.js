@@ -1,5 +1,5 @@
-const express = require('express')
-const router =express.Router()
+const express = require('express');
+const router = express.Router();
 
 const messages = [
   {
@@ -16,18 +16,36 @@ const messages = [
 
 
 
-router.get('/', (req,res)=>{
-    res.render('index', {title: 'mini messageboard', messages: messages });
-})
+router.get('/', (req, res) => {
+    res.render('index', {
+        title: 'The Message Board',
+        messages,
+        posted: req.query.posted === '1'
+    });
+});
+
 router.post('/new', (req, res) => {
-    const { user, text } = req.body;
-    if (user && text) {
-        messages.push({
-            text: text,
-            user: user,
-            added: new Date()
+    const user = typeof req.body.user === 'string' ? req.body.user.trim() : '';
+    const text = typeof req.body.text === 'string' ? req.body.text.trim() : '';
+    const errors = [];
+
+    if (!user || user.length > 32) {
+        errors.push('Your name must be between 1 and 32 characters.');
+    }
+    if (!text || text.length > 280) {
+        errors.push('Your message must be between 1 and 280 characters.');
+    }
+
+    if (errors.length > 0) {
+        return res.status(400).render('form', {
+            title: 'Write a message',
+            errors,
+            values: { user, text }
         });
     }
-    res.redirect('/');
+
+    messages.push({ text, user, added: new Date() });
+    res.redirect('/?posted=1');
 });
+
 module.exports = router;
